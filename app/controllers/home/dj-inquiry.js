@@ -24,7 +24,8 @@ export default class DjInquiryController extends Controller {
   }
 
   @action
-  submitApplication() {
+  submitApplication(e) {
+    e.preventDefault();
     let hostApplication = this.model;
     hostApplication.set('timeZone', dayjs.tz.guess());
     hostApplication.save();
